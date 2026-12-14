@@ -125,10 +125,10 @@
       if (!l || !c) { err.style.display = 'block'; return; }
       err.style.display = 'none';
       const msg = '📦 Заказ ChinaExpress\nСтрана: ' + cur + '\nПлощадка: ' + shop + '\nСсылка: ' + l + '\nДетали: ' + (document.getElementById('specs').value || '-') + '\nСумма: ' + document.getElementById('total').innerText + '\nКонтакт: ' + c;
-      window.location.href = 'https://t.me' + DATA[cur].m + '?text=' + encodeURIComponent(msg);
+      window.location.href = 'https://t.me' + String.fromCharCode(47) + DATA[cur].m + '?text=' + encodeURIComponent(msg);
     }
     function chat() {
-      window.location.href = 'https://t.me' + DATA[cur].m;
+      window.location.href = 'https://t.me' + String.fromCharCode(47) + DATA[cur].m;
     }
     calc();
   </script>
