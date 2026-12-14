@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>ChinaExpress</title>
-  <script src="https://telegram.org"></script>
   <style>
     :root { --bg: #f4f6f9; --card: #fff; --text: #111827; --muted: #6b7280; --primary: #2563eb; --light: #eff6ff; --border: #e5e7eb; }
     * { box-sizing: border-box; font-family: -apple-system, sans-serif; }
@@ -28,6 +27,7 @@
     .res { background: var(--light); border-radius: 10px; padding: 12px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; }
     .res strong { font-size: 19px; color: var(--primary); }
     .btn { width: 100%; padding: 13px; border: none; border-radius: 11px; background: var(--primary); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 12px; }
+    .err { color: #dc2626; font-size: 12px; margin-top: 8px; display: none; font-weight: 600; }
     .page { display: none; }
     .page.active { display: block; }
     .nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; padding: 8px 0 12px; }
@@ -52,9 +52,9 @@
     <div class="card">
       <div class="title">🧮 Калькулятор доставки</div>
       <label>Цена товара в Китае (¥)</label>
-      <input type="number" id="yuan" placeholder="Например: 150" oninput="calc()">
+      <input type="text" inputmode="decimal" id="yuan" placeholder="Например: 150" oninput="calc()">
       <label>Примерный вес (кг)</label>
-      <input type="number" id="weight" step="0.1" value="0.5" oninput="calc()">
+      <input type="text" inputmode="decimal" id="weight" value="0.5" oninput="calc()">
       <div class="res"><span>Итого с доставкой:</span><strong id="total">0 ₸</strong></div>
       <button class="btn" onclick="go('order')">Оформить заказ</button>
     </div>
@@ -75,6 +75,7 @@
       <input type="text" id="specs" placeholder="Например: размер 42, чёрный">
       <label>Город и телефон *</label>
       <input type="text" id="contact" placeholder="Актобе, +7 700 000 00 00">
+      <div class="err" id="err-msg">⚠️ Заполните ссылку на товар и ваш телефон!</div>
       <button class="btn" onclick="send()">Отправить менеджеру</button>
     </div>
   </div>
@@ -91,9 +92,9 @@
     <div class="n-btn" id="n-info" onclick="go('info')"><span>ℹ️</span>Инфо</div>
   </div>
   <script>
-    const tg = window.Telegram.WebApp; tg.expand();
     const DATA = { KZ: { r: 76, k: 2200, c: '₸', m: 'ChinaExpress_admin88' }, RU: { r: 14.5, k: 450, c: '₽', m: 'ChinaExpress_admin88' } };
     let cur = 'KZ', shop = 'Pinduoduo';
+    function num(id) { return parseFloat(document.getElementById(id).value.replace(',', '.')) || 0; }
     function setC(c) {
       cur = c;
       document.getElementById('t-kz').classList.toggle('active', c === 'KZ');
@@ -114,24 +115,22 @@
       el.classList.add('active');
     }
     function calc() {
-      const y = parseFloat(document.getElementById('yuan').value) || 0;
-      const w = parseFloat(document.getElementById('weight').value) || 0;
-      const t = Math.round((y * DATA[cur].r) + (w * DATA[cur].k));
-      document.getElementById('total').innerText = t + ' ' + DATA[cur].c;
+      const t = Math.round((num('yuan') * DATA[cur].r) + (num('weight') * DATA[cur].k));
+      document.getElementById('total').innerText = t.toLocaleString('ru-RU') + ' ' + DATA[cur].c;
     }
     function send() {
       const l = document.getElementById('link').value.trim();
       const c = document.getElementById('contact').value.trim();
-      if (!l || !c) { alert('Укажите ссылку на товар и телефон!'); return; }
+      const err = document.getElementById('err-msg');
+      if (!l || !c) { err.style.display = 'block'; return; }
+      err.style.display = 'none';
       const msg = '📦 Заказ ChinaExpress\nСтрана: ' + cur + '\nПлощадка: ' + shop + '\nСсылка: ' + l + '\nДетали: ' + (document.getElementById('specs').value || '-') + '\nСумма: ' + document.getElementById('total').innerText + '\nКонтакт: ' + c;
-      const url = 'https://t.me' + DATA[cur].m + '?text=' + encodeURIComponent(msg);
-      if (tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
+      window.location.href = 'https://t.me' + DATA[cur].m + '?text=' + encodeURIComponent(msg);
     }
     function chat() {
-      const url = 'https://t.me' + DATA[cur].m;
-      if (tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
+      window.location.href = 'https://t.me' + DATA[cur].m;
     }
     calc();
   </script>
 </body>
-</html>   
+</html>
