@@ -3,219 +3,135 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ChinaExpress — Доставка из Китая</title>
+  <title>ChinaExpress</title>
   <script src="https://telegram.org"></script>
   <style>
-    :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --primary: #2563eb;
-      --primary-light: #eff6ff;
-      --border: #e5e7eb;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    body { margin: 0; padding: 14px 14px 82px; background: var(--bg); color: var(--text); }
-
-    /* Верхняя панель */
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; }
-    .logo-badge { background: var(--primary); color: #fff; padding: 4px 8px; border-radius: 8px; font-size: 14px; }
-    .country-pill { display: flex; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 3px; }
-    .c-tab { border: none; background: transparent; padding: 5px 11px; border-radius: 16px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
+    :root { --bg: #f4f6f9; --card: #fff; --text: #111827; --muted: #6b7280; --primary: #2563eb; --light: #eff6ff; --border: #e5e7eb; }
+    * { box-sizing: border-box; font-family: -apple-system, sans-serif; }
+    body { margin: 0; padding: 14px 14px 80px; background: var(--bg); color: var(--text); }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .logo { font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 6px; }
+    .badge { background: var(--primary); color: #fff; padding: 3px 7px; border-radius: 7px; font-size: 13px; }
+    .pill { display: flex; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2px; }
+    .c-tab { border: none; background: transparent; padding: 5px 10px; border-radius: 16px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
     .c-tab.active { background: var(--primary); color: #fff; }
-
-    /* Плашка актуального курса */
-    .rate-banner { background: linear-gradient(135deg, #1d4ed8, #3b82f6); color: #fff; border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
-    .rate-banner small { opacity: 0.85; font-size: 11px; display: block; }
-    .rate-banner strong { font-size: 18px; }
-
-    /* Карточки */
-    .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); }
-    .card-title { font-size: 15px; font-weight: 700; margin: 0 0 12px; }
-
-    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; font-weight: 500; }
-    input { width: 100%; padding: 11px 13px; border-radius: 11px; border: 1px solid var(--border); background: #f9fafb; color: var(--text); font-size: 15px; outline: none; }
-    input:focus { border-color: var(--primary); background: #fff; }
-
-    /* Сетка площадок */
-    .grid-shops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .shop-card { border: 1.5px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600; cursor: pointer; background: #fff; transition: 0.15s; }
-    .shop-card.active { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
-
-    /* Итог расчёта */
-    .calc-result { background: var(--primary-light); border-radius: 12px; padding: 12px 14px; margin-top: 14px; display: flex; justify-content: space-between; align-items: center; }
-    .calc-result span { font-size: 13px; color: var(--muted); }
-    .calc-result strong { font-size: 20px; color: var(--primary); }
-
-    .btn-primary { width: 100%; padding: 14px; border: none; border-radius: 12px; background: var(--primary); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 12px; }
-
-    /* Вкладки */
+    .banner { background: linear-gradient(135deg, #1d4ed8, #3b82f6); color: #fff; border-radius: 14px; padding: 12px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .banner small { opacity: 0.85; font-size: 11px; display: block; }
+    .banner strong { font-size: 17px; }
+    .card { background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); }
+    .title { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
+    input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #f9fafb; font-size: 15px; outline: none; }
+    .shops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .shop { border: 1.5px solid var(--border); border-radius: 10px; padding: 9px; text-align: center; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .shop.active { border-color: var(--primary); background: var(--light); color: var(--primary); }
+    .res { background: var(--light); border-radius: 10px; padding: 12px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .res strong { font-size: 19px; color: var(--primary); }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 11px; background: var(--primary); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 12px; }
     .page { display: none; }
     .page.active { display: block; }
-
-    /* Нижняя навигация */
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; padding: 8px 0 12px; z-index: 20; }
-    .nav-btn { flex: 1; text-align: center; font-size: 11px; color: var(--muted); cursor: pointer; font-weight: 500; }
-    .nav-btn.active { color: var(--primary); font-weight: 700; }
-    .nav-btn span { display: block; font-size: 19px; margin-bottom: 2px; }
-
-    .faq-item { border-bottom: 1px solid var(--border); padding: 10px 0; font-size: 13px; }
-    .faq-item:last-child { border-bottom: none; }
-    .faq-item strong { display: block; margin-bottom: 3px; color: var(--text); }
-    .faq-item p { margin: 0; color: var(--muted); line-height: 1.4; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; padding: 8px 0 12px; }
+    .n-btn { flex: 1; text-align: center; font-size: 11px; color: var(--muted); cursor: pointer; }
+    .n-btn.active { color: var(--primary); font-weight: 700; }
+    .n-btn span { display: block; font-size: 18px; }
   </style>
 </head>
 <body>
-
   <div class="header">
-    <div class="logo"><div class="logo-badge">CE</div> ChinaExpress</div>
-    <div class="country-pill">
-      <button class="c-tab active" id="t-kz" onclick="setCountry('KZ')">🇰🇿 KZ (₸)</button>
-      <button class="c-tab" id="t-ru" onclick="setCountry('RU')">🇷🇺 RU (₽)</button>
+    <div class="logo"><span class="badge">CE</span> ChinaExpress</div>
+    <div class="pill">
+      <button class="c-tab active" id="t-kz" onclick="setC('KZ')">🇰🇿 KZ (₸)</button>
+      <button class="c-tab" id="t-ru" onclick="setC('RU')">🇷🇺 RU (₽)</button>
     </div>
   </div>
-
-  <div class="rate-banner">
-    <div>
-      <small>Актуальный курс выкупа</small>
-      <strong id="banner-rate">1 ¥ = 76 ₸</strong>
-    </div>
-    <div style="text-align: right;">
-      <small>Тариф карго</small>
-      <strong id="banner-kg">2 200 ₸ / кг</strong>
-    </div>
+  <div class="banner">
+    <div><small>Курс выкупа</small><strong id="b-rate">1 ¥ = 76 ₸</strong></div>
+    <div style="text-align:right"><small>Тариф карго</small><strong id="b-kg">2 200 ₸ / кг</strong></div>
   </div>
-
-  <!-- ГЛАВНАЯ: КАЛЬКУЛЯТОР И БЫСТРЫЙ ПЕРЕХОД -->
   <div class="page active" id="p-home">
     <div class="card">
-      <div class="card-title">🧮 Калькулятор доставки</div>
+      <div class="title">🧮 Калькулятор доставки</div>
       <label>Цена товара в Китае (¥)</label>
-      <input type="number" id="yuan" placeholder="Введите сумму в юанях" oninput="calc()">
-
+      <input type="number" id="yuan" placeholder="Например: 150" oninput="calc()">
       <label>Примерный вес (кг)</label>
       <input type="number" id="weight" step="0.1" value="0.5" oninput="calc()">
-
-      <div class="calc-result">
-        <span>Итого с доставкой:</span>
-        <strong id="total">0 ₸</strong>
-      </div>
-
-      <button class="btn-primary" onclick="openPage('order')">Оформить заказ</button>
-    </div>
-
-    <div class="card">
-      <div class="card-title">🛍️ Выкупаем с площадок</div>
-      <div class="grid-shops">
-        <div class="shop-card active">Pinduoduo</div>
-        <div class="shop-card active">Taobao</div>
-        <div class="shop-card active">1688</div>
-        <div class="shop-card active">Xianyu (Goofish)</div>
-      </div>
+      <div class="res"><span>Итого с доставкой:</span><strong id="total">0 ₸</strong></div>
+      <button class="btn" onclick="go('order')">Оформить заказ</button>
     </div>
   </div>
-
-  <!-- ОФОРМЛЕНИЕ ЗАКАЗА -->
   <div class="page" id="p-order">
     <div class="card">
-      <div class="card-title">📦 Новый заказ</div>
+      <div class="title">📦 Новый заказ</div>
       <label>Площадка</label>
-      <div class="grid-shops" id="order-shops">
-        <div class="shop-card active" onclick="selectShop(this, 'Pinduoduo')">Pinduoduo</div>
-        <div class="shop-card" onclick="selectShop(this, 'Taobao')">Taobao</div>
-        <div class="shop-card" onclick="selectShop(this, '1688')">1688</div>
-        <div class="shop-card" onclick="selectShop(this, 'Xianyu (Goofish)')">Xianyu / Goofish</div>
+      <div class="shops" id="s-list">
+        <div class="shop active" onclick="setShop(this,'Pinduoduo')">Pinduoduo</div>
+        <div class="shop" onclick="setShop(this,'Taobao')">Taobao</div>
+        <div class="shop" onclick="setShop(this,'1688')">1688</div>
+        <div class="shop" onclick="setShop(this,'Xianyu')">Xianyu (Goofish)</div>
       </div>
-
       <label>Ссылка на товар *</label>
-      <input type="url" id="link" placeholder="https://...">
-
-      <label>Размер, цвет или конфигурация</label>
-      <input type="text" id="specs" placeholder="Например: 42 размер, чёрный">
-
-      <label>Город доставки и телефон *</label>
-      <input type="text" id="contact" placeholder="Например: Актобе, +7 700 000 00 00">
-
-      <button class="btn-primary" onclick="sendOrder()">Отправить менеджеру</button>
+      <input type="url" id="link" placeholder="Вставьте ссылку">
+      <label>Размер / Цвет / Модель</label>
+      <input type="text" id="specs" placeholder="Например: размер 42, чёрный">
+      <label>Город и телефон *</label>
+      <input type="text" id="contact" placeholder="Актобе, +7 700 000 00 00">
+      <button class="btn" onclick="send()">Отправить менеджеру</button>
     </div>
   </div>
-
-  <!-- УСЛОВИЯ И СВЯЗЬ -->
   <div class="page" id="p-info">
     <div class="card">
-      <div class="card-title">ℹ️ Условия работы</div>
-      <div class="faq-item">
-        <strong>Сроки доставки</strong>
-        <p>Доставка из Китая в Казахстан и Россию занимает в среднем 10–16 дней с момента поступления на склад.</p>
-      </div>
-      <div class="faq-item">
-        <strong>Как оплатить заказ?</strong>
-        <p>После проверки ссылки менеджер подтвердит точную сумму и пришлёт реквизиты для перевода.</p>
-      </div>
-      <button class="btn-primary" onclick="contactManager()">Написать менеджеру напрямую</button>
+      <div class="title">ℹ️ Условия и связь</div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.5">Доставка из Китая в Казахстан и Россию занимает 10–16 дней. Выкупаем с Pinduoduo, Taobao, 1688 и Xianyu.</p>
+      <button class="btn" onclick="chat()">Написать менеджеру</button>
     </div>
   </div>
-
-  <!-- НИЖНЕЕ МЕНЮ -->
-  <div class="bottom-nav">
-    <div class="nav-btn active" id="n-home" onclick="openPage('home')"><span>🏠</span>Главная</div>
-    <div class="nav-btn" id="n-order" onclick="openPage('order')"><span>📦</span>Заказать</div>
-    <div class="nav-btn" id="n-info" onclick="openPage('info')"><span>ℹ️</span>Инфо</div>
+  <div class="nav">
+    <div class="n-btn active" id="n-home" onclick="go('home')"><span>🏠</span>Главная</div>
+    <div class="n-btn" id="n-order" onclick="go('order')"><span>📦</span>Заказать</div>
+    <div class="n-btn" id="n-info" onclick="go('info')"><span>ℹ️</span>Инфо</div>
   </div>
-
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
-
-    // ВАШИ ТАРИФЫ (меняйте цифры здесь):
-    const DATA = {
-      KZ: { rate: 76, kg: 2200, cur: '₸', manager: 'ChinaExpress_admin88' },
-      RU: { rate: 14.5, kg: 450, cur: '₽', manager: 'ChinaExpress_admin88' }
-    };
-
-    let country = 'KZ';
-    let shop = 'Pinduoduo';
-
-    function setCountry(c) {
-      country = c;
+    const tg = window.Telegram.WebApp; tg.expand();
+    const DATA = { KZ: { r: 76, k: 2200, c: '₸', m: 'ChinaExpress_admin88' }, RU: { r: 14.5, k: 450, c: '₽', m: 'ChinaExpress_admin88' } };
+    let cur = 'KZ', shop = 'Pinduoduo';
+    function setC(c) {
+      cur = c;
       document.getElementById('t-kz').classList.toggle('active', c === 'KZ');
       document.getElementById('t-ru').classList.toggle('active', c === 'RU');
-      const d = DATA[c];
-      document.getElementById('banner-rate').innerText = 1 ¥ = ${d.rate} ${d.cur};
-      document.getElementById('banner-kg').innerText = ${d.kg.toLocaleString('ru-RU')} ${d.cur} / кг;
+      document.getElementById('b-rate').innerText = '1 ¥ = ' + DATA[c].r + ' ' + DATA[c].c;
+      document.getElementById('b-kg').innerText = DATA[c].k + ' ' + DATA[c].c + ' / кг';
       calc();
     }
-
-    function openPage(p) {
-      ['home', 'order', 'info'].forEach(id => {
-        document.getElementById('p-' + id).classList.toggle('active', id === p);
-        document.getElementById('n-' + id).classList.toggle('active', id === p);
+    function go(p) {
+      ['home', 'order', 'info'].forEach(x => {
+        document.getElementById('p-' + x).classList.toggle('active', x === p);
+        document.getElementById('n-' + x).classList.toggle('active', x === p);
       });
     }
-
-    function selectShop(el, name) {
-      shop = name;
-      document.querySelectorAll('#order-shops .shop-card').forEach(c => c.classList.remove('active'));
+    function setShop(el, s) {
+      shop = s;
+      document.querySelectorAll('#s-list .shop').forEach(x => x.classList.remove('active'));
       el.classList.add('active');
     }
-
     function calc() {
       const y = parseFloat(document.getElementById('yuan').value) || 0;
       const w = parseFloat(document.getElementById('weight').value) || 0;
-      const d = DATA[country];
-      const total = Math.round((y * d.rate) + (w * d.kg));
-      document.getElementById('total').innerText = total.toLocaleString('ru-RU') + ' ' + d.cur;
+      const t = Math.round((y * DATA[cur].r) + (w * DATA[cur].k));
+      document.getElementById('total').innerText = t + ' ' + DATA[cur].c;
     }
-
-    function sendOrder() {
-      const link = document.getElementById('link').value.trim();
-      const contact = document.getElementById('contact').value.trim();
-      if (!link || !contact) {
-        alert('Заполните ссылку на товар и ваш город с телефоном!');
-        return;
-      }
-      const specs = document.getElementById('specs').value || 'Не указано';
-      const yuan = document.getElementById('yuan').value || '0';
-      const weight = document.getElementById('weight').value || '0';
+    function send() {
+      const l = document.getElementById('link').value.trim();
+      const c = document.getElementById('contact').value.trim();
+      if (!l || !c) { alert('Укажите ссылку на товар и телефон!'); return; }
+      const msg = '📦 Заказ ChinaExpress\nСтрана: ' + cur + '\nПлощадка: ' + shop + '\nСсылка: ' + l + '\nДетали: ' + (document.getElementById('specs').value || '-') + '\nСумма: ' + document.getElementById('total').innerText + '\nКонтакт: ' + c;
+      const url = 'https://t.me' + DATA[cur].m + '?text=' + encodeURIComponent(msg);
+      if (tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
+    }
+    function chat() {
+      const url = 'https://t.me' + DATA[cur].m;
+      if (tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
+    }
+    calc();
+  </script>
+</body>
+</html>   
